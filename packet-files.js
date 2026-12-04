@@ -33,7 +33,7 @@ window.PacketFiles=(()=>{
     if(!s.readings.length)text('Use the selected review, project, field trip, or catch-up activity.',{size:9});y-=10;
    }
   }
-  const pages=pdf.getPages();for(const [i,p]of pages.entries())p.drawText(`VenvLearning - Lesson guide - ${i+1} of ${pages.length}`,{x:40,y:25,size:8,font,color:muted});pdf.setTitle(`Grade ${records[0].grade} lesson guide`);return {bytes:await pdf.save(),pages:pages.length};
+  const pages=pdf.getPages();for(const [i,p]of pages.entries())p.drawText(`VenLearn - Lesson guide - ${i+1} of ${pages.length}`,{x:40,y:25,size:8,font,color:muted});pdf.setTitle(`Grade ${records[0].grade} lesson guide`);return {bytes:await pdf.save(),pages:pages.length};
  }
  async function merge(parts,title='Day packet'){const out=await PDFDocument.create();out.setTitle(title);for(const bytes of parts){const src=await PDFDocument.load(bytes);for(const p of await out.copyPages(src,src.getPageIndices()))out.addPage(p);}return {bytes:await out.save(),pages:out.getPageCount()};}
  // ZIP entries are stored without compression so every PDF remains independently printable.

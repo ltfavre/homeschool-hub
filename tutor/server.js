@@ -118,7 +118,7 @@ export function start() {
   const port = cfg.port || 8790;
   server.listen(port, '0.0.0.0', () => {
     const base = `http://${lanAddress()}:${port}`;
-    console.log(`VenvLearning Tutor is running.`);
+    console.log(`VenLearn Tutor is running.`);
     for (const c of cfg.children) console.log(`  ${c.name} (Grade ${c.grade}): ${base}/k/${c.token}`);
     console.log(`  Parent history: ${base}/p/${cfg.parent_token}`);
     console.log(`Data folder: ${DATA_DIR}`);

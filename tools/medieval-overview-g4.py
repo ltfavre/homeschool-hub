@@ -274,7 +274,7 @@ def on_page(c, doc):
     c.setFillColor(GREEN); c.rect(0, letter[1] - 10, letter[0], 10, fill=1, stroke=0)
     c.setFillColor(GOLD); c.rect(0, letter[1] - 13, letter[0], 3, fill=1, stroke=0)
     c.setFont("Body", 8); c.setFillColor(MUTED)
-    c.drawString(0.75 * inch, 0.5 * inch, "VenvLearning  ·  Grade 4 Art & Art History  ·  Medieval Art and Architecture")
+    c.drawString(0.75 * inch, 0.5 * inch, "VenLearn  ·  Grade 4 Art & Art History  ·  Medieval Art and Architecture")
     c.drawRightString(letter[0] - 0.75 * inch, 0.5 * inch, f"Page {doc.page}")
     c.restoreState()
 
@@ -412,13 +412,13 @@ TEACHER = os.path.join(ROOT, "downloads/integrated/grade4-art-medieval-teacher.p
 STUDENT = os.path.join(ROOT, "downloads/integrated/grade4-art-medieval-student.pdf")
 doc = BaseDocTemplate(TEACHER,
                       pagesize=letter, leftMargin=0.75 * inch, rightMargin=0.75 * inch, topMargin=0.7 * inch, bottomMargin=0.8 * inch,
-                      title="Castles, Cathedrals & Colorful Glass: Medieval Art and Architecture (Grade 4)", author="VenvLearning")
+                      title="Castles, Cathedrals & Colorful Glass: Medieval Art and Architecture (Grade 4)", author="VenLearn")
 doc.addPageTemplates([PageTemplate(id="p", frames=[Frame(doc.leftMargin, doc.bottomMargin, doc.width, doc.height, id="f")], onPage=on_page)])
 doc.build(story)
 # Student copy: everything except the final teacher answer page.
 from pypdf import PdfReader, PdfWriter
 reader = PdfReader(TEACHER); writer = PdfWriter()
 for page in reader.pages[:-1]: writer.add_page(page)
-writer.add_metadata({"/Title": "Castles, Cathedrals & Colorful Glass: Medieval Art and Architecture (Grade 4, student)", "/Author": "VenvLearning"})
+writer.add_metadata({"/Title": "Castles, Cathedrals & Colorful Glass: Medieval Art and Architecture (Grade 4, student)", "/Author": "VenLearn"})
 with open(STUDENT, "wb") as f: writer.write(f)
 print(len(reader.pages), "teacher pages,", len(reader.pages) - 1, "student pages")

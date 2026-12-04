@@ -190,7 +190,7 @@ UNIT = Unit(1, "Your Data Toolkit", "The analysis workflow; reading data in SAS,
     ["Describe the analysis workflow.", "Import data in SAS, Python, and R and check it.", "Identify data types and levels of measurement.", "Organize reproducible projects and read a SAS log."],
     [("Foundations", "Workflow, data types, measurement levels."), ("Import", "Reading CSV files in three languages.")],
     [("workflow", "Steps from question to communication."), ("data frame", "A table of rows and columns."), ("ordinal", "Ordered categories."), ("reproducible", "Can be rerun with the same result.")],
-    ["Comfort with spreadsheets.", "Some Python experience."], ["SAS OnDemand for Academics or SAS at work", "R and RStudio (or Posit Cloud)", "Python with Jupyter", "The VenvLearning data pack"],
+    ["Comfort with spreadsheets.", "Some Python experience."], ["SAS OnDemand for Academics or SAS at work", "R and RStudio (or Posit Cloud)", "Python with Jupyter", "The VenLearn data pack"],
     LESSONS, CHECKS, REVIEW, TEST,
     real_world="Most of the time you spend on an analysis goes into getting data in and checking it. These habits make every later skill faster and more trustworthy.",
     weeks=WEEKS)

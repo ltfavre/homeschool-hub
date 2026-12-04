@@ -15,10 +15,10 @@ class VenvClient:
                 headers={"Authorization": "Bearer " + self.token},
                 timeout=ClientTimeout(total=30), allow_redirects=False, **kwargs) as response:
             if response.status in (401, 403):
-                raise InvalidAuth("The VenvLearning school key is invalid or revoked")
+                raise InvalidAuth("The VenLearn school key is invalid or revoked")
             response.raise_for_status()
             if response.status != 200:
-                raise ValueError("Unexpected VenvLearning response")
+                raise ValueError("Unexpected VenLearn response")
             return await response.json()
 
     async def agenda(self, start=None, end=None):

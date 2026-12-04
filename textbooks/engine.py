@@ -1,4 +1,4 @@
-"""VenvLearning textbook engine.
+"""VenLearn textbook engine.
 
 One content source (textbooks/content/<book>/unitNN.py) renders three books:
   textbook  - the student reading/teaching text (lessons, worked examples, Try It)
@@ -543,7 +543,7 @@ class Unit:
 
 class Book:
     def __init__(self, subject, grade, title, units, year="", audience=None, kinds=("textbook", "workbook", "teacher"),
-                 medal=None, tagline="A VenvLearning family homeschool curriculum", year_label="School Year"):
+                 medal=None, tagline="A VenLearn family homeschool curriculum", year_label="School Year"):
         self.subject, self.grade, self.title, self.units, self.year = subject, grade, title, units, year
         self.audience = audience or f"Grade {grade}"; self.kinds = kinds; self.medal = medal or ("GRADE", str(grade))
         self.tagline, self.year_label = tagline, year_label
@@ -588,7 +588,7 @@ class FlushNotes(Flowable):
 class Doc(BaseDocTemplate):
     def __init__(self, path, book, kind, **kw):
         super().__init__(path, pagesize=letter, leftMargin=LM, rightMargin=RM, topMargin=TM, bottomMargin=BM,
-                         title=f"{book.title} · {KIND_LABEL[kind]}", author="VenvLearning", **kw)
+                         title=f"{book.title} · {KIND_LABEL[kind]}", author="VenLearn", **kw)
         self.book, self.kind, self.theme = book, kind, book.theme
         self.running = ""
         frame = Frame(LM, BM, W, PAGE_H - TM - BM, id="f", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
@@ -658,7 +658,7 @@ class Doc(BaseDocTemplate):
         t = self.theme; c.saveState()
         c.setFillColor(t.main); c.rect(0, PAGE_H - 22, PAGE_W, 22, fill=1, stroke=0)
         self.stripe(c, PAGE_H - 28, 6)
-        text(c, LM, PAGE_H - 15, f"VENVLEARNING  ·  {self.book.audience.upper()}  ·  {t.name.upper()}", "BodySemi", 7.5, t.on_main)
+        text(c, LM, PAGE_H - 15, f"VENLEARN  ·  {self.book.audience.upper()}  ·  {t.name.upper()}", "BodySemi", 7.5, t.on_main)
         text(c, PAGE_W - RM, PAGE_H - 15, KIND_LABEL[self.kind].upper(), "BodySemi", 7.5, t.on_main, "r")
         c.setStrokeColor(LINE); c.setLineWidth(0.6); c.line(LM, BM - 16, PAGE_W - RM, BM - 16)
         text(c, PAGE_W - RM, BM - 30, str(doc.page), "MonoSemi", 9, t.accent, "r")
@@ -711,7 +711,7 @@ class Doc(BaseDocTemplate):
                 y = PAGE_H * 0.45 + j * 40; c.line(30, y, PAGE_W - 30, y)
             for i in range(12):
                 x = 30 + i * 50; c.line(x, PAGE_H * 0.43, x, PAGE_H - 10)
-        text(c, LM, PAGE_H - 1.25 * inch, "VENVLEARNING", "BodySemi", 11, t.on_main)
+        text(c, LM, PAGE_H - 1.25 * inch, "VENLEARN", "BodySemi", 11, t.on_main)
         c.setFillColor(GOLD); c.rect(LM, PAGE_H - 1.38 * inch, 54, 3, fill=1, stroke=0)
         text(c, LM, PAGE_H - 2.6 * inch, b.audience, "Display", 34, BLUSH if t.on_main == WHITE else t.on_main)
         lines = {"math": ["Mathematics"], "ela": ["English", "Language Arts"], "science": ["Science"], "social": ["Social", "Studies"],

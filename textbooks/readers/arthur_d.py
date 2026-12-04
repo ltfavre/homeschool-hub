@@ -1,4 +1,4 @@
-"""King Arthur and the Round Table: a VenvLearning retelling for Grade 4. Chapters 18–22."""
+"""King Arthur and the Round Table: a VenLearn retelling for Grade 4. Chapters 18–22."""
 from readers.arthur_a import ch
 
 ch("Sir Meliagraunce",

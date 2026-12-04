@@ -1,5 +1,5 @@
-"""Voices of the Harlem Renaissance: a VenvLearning anthology for Grade 7.
-Background chapters are original VenvLearning writing. Every poem and essay excerpt was published in 1930 or earlier and is in
+"""Voices of the Harlem Renaissance: a VenLearn anthology for Grade 7.
+Background chapters are original VenLearn writing. Every poem and essay excerpt was published in 1930 or earlier and is in
 the public domain in the United States; texts are from the first editions as transcribed on Wikisource.
 Section titles match the Grade 7 ELA lessons (Units 7 and 9)."""
 

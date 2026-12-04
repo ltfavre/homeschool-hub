@@ -46,7 +46,7 @@ window.PrintDownload = (() => {
     const objects=[null,'<< /Type /Catalog /Pages 2 0 R >>',null,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'];
     const kids=[];
     pages.forEach((commands,i)=>{
-      commands.push(`BT /F1 8 Tf 42 25 Td (VenvLearning | ${escape(title)} | Page ${i+1} of ${pages.length}) Tj ET`);
+      commands.push(`BT /F1 8 Tf 42 25 Td (VenLearn | ${escape(title)} | Page ${i+1} of ${pages.length}) Tj ET`);
       const annotationIds=links[i].map(link=>{const id=objects.length;objects.push(`<< /Type /Annot /Subtype /Link /Rect [${link.rect.join(' ')}] /Border [0 0 0] /A << /S /URI /URI (${escape(link.href)}) >> >>`);return id+' 0 R';});
       const stream=commands.join('\n'),pageId=objects.length,streamId=pageId+1;kids.push(`${pageId} 0 R`);
       objects.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${streamId} 0 R /Annots [${annotationIds.join(' ')}] >>`,`<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`);

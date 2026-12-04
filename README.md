@@ -14,7 +14,7 @@ A lightweight family homeschool dashboard designed for Cloudflare Workers + Stat
 - Cloudflare D1 schema
 - REST endpoints that can later support bulk imports from lesson-plan spreadsheets/CSVs
 - Family agenda APIs used by the Home Assistant dashboard
-- VenvLearning daily-task sync (API or adapter endpoint)
+- VenLearn daily-task sync (API or adapter endpoint)
 
 ## Local setup
 
@@ -57,9 +57,9 @@ If Cloudflare writes a D1 resource ID into the dashboard instead of the reposito
 - `GET /api/family/agenda?date=YYYY-MM-DD[&student=<student-id>]`
 - `POST /api/family/venvlearning/sync`
 
-## VenvLearning daily tasks integration
+## VenLearn daily tasks integration
 
-The family agenda (`/agenda` and `/api/family/agenda`) now includes `daily_tasks` sourced from VenvLearning and normalized to:
+The family agenda (`/agenda` and `/api/family/agenda`) now includes `daily_tasks` sourced from VenLearn and normalized to:
 
 - `title`
 - `user_id` (assignee child)
@@ -75,7 +75,7 @@ Use Cloudflare Worker secrets (or `.dev.vars` for local development):
 - `VENVLEARNING_API_BASE_URL` (example: `https://venvlearning.com/api`)
 - `VENVLEARNING_API_TOKEN`
 - Optional `VENVLEARNING_ADAPTER_URL` (if a direct API is unavailable; should return JSON tasks)
-- Optional `VENVLEARNING_STUDENT_MAP` (JSON map from VenvLearning assignee string to local student id)
+- Optional `VENVLEARNING_STUDENT_MAP` (JSON map from VenLearn assignee string to local student id)
 - Optional `VENVLEARNING_SYNC_TOKEN` (allows non-session sync calls, for Home Assistant automations)
 
 ### Sync behavior
@@ -91,7 +91,7 @@ Use Cloudflare Worker secrets (or `.dev.vars` for local development):
 1. Keep the family dashboard card pointed at the same Homeschool Hub agenda surface (`/agenda`).
 2. Add an HA automation that calls `POST /api/family/venvlearning/sync` on a schedule (for example every 30–60 minutes during school hours).
 3. Use `VENVLEARNING_SYNC_TOKEN` in the HA REST call header.
-4. Reload the dashboard card; daily tasks appear in the “VenvLearning daily tasks” section in agenda.
+4. Reload the dashboard card; daily tasks appear in the “VenLearn daily tasks” section in agenda.
 5. If you open the hub inside an HA iframe/card, enable cross-site session behavior:
    - `FAMILY_EMBED_IN_HA=1` (defaults cookie SameSite to `None`)
    - Optional explicit override: `FAMILY_SESSION_SAMESITE=None`
@@ -99,18 +99,18 @@ Use Cloudflare Worker secrets (or `.dev.vars` for local development):
    - Optional partitioned cookie support for modern third-party cookie restrictions: `FAMILY_SESSION_PARTITIONED=1`
    - For local non-HTTPS testing only, you can disable secure-cookie mode: `FAMILY_SESSION_SECURE=0` and set `FAMILY_SESSION_COOKIE_NAME=venv_session`
 
-If VenvLearning authentication or API shape is not available, configure `VENVLEARNING_ADAPTER_URL` to a trusted internal adapter that returns JSON tasks and preserves a stable task id.
+If VenLearn authentication or API shape is not available, configure `VENVLEARNING_ADAPTER_URL` to a trusted internal adapter that returns JSON tasks and preserves a stable task id.
 
-## Kids use Home Assistant; parents use VenvLearning
+## Kids use Home Assistant; parents use VenLearn
 
-The kids' school screen is a Home Assistant dashboard (a shared tablet works well). The VenvLearning integration (`home-assistant/custom_components/venvlearning`, v1.2.0) gives each child:
+The kids' school screen is a Home Assistant dashboard (a shared tablet works well). The VenLearn integration (`home-assistant/custom_components/venvlearning`, v1.2.0) gives each child:
 
 - `todo.<child>_daily_school_tasks`: today's subject lessons (checking one marks it done)
 - `todo.<child>_assignments`: teacher-created assignments (checking one turns it in; graded work is locked and shows the score)
 - `sensor.<child>_reading_now`, `sensor.<child>_assignments_due`, `sensor.<child>_school_documents`: the module's book with links and prompts, open assignments with attachment links, and documents shared with that grade
 - `calendar.<child>_school_calendar`
 
-File links in Home Assistant are signed (`/api/home-assistant/file/<id>?e=…&s=…`) so the tablet needs no VenvLearning login; they rotate weekly and never cover private documents or student work.
+File links in Home Assistant are signed (`/api/home-assistant/file/<id>?e=…&s=…`) so the tablet needs no VenLearn login; they rotate weekly and never cover private documents or student work.
 
 `home-assistant/dashboard/school-dashboard.js` builds the "School" dashboard (one tab per child) through the Home Assistant WebSocket API.
 
@@ -135,7 +135,7 @@ Uploads (up to 25 MB each; PDF, Office, images, text, audio and video only) are 
 
 ## Tests
 
-`npm test` runs the VenvLearning sync tests and `teacher-tools.test.js`, which exercises the real Worker against an in-memory SQLite stand-in for D1 (Node 22+).
+`npm test` runs the VenLearn sync tests and `teacher-tools.test.js`, which exercises the real Worker against an in-memory SQLite stand-in for D1 (Node 22+).
 
 ## Planned next steps
 

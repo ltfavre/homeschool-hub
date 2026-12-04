@@ -1,4 +1,4 @@
-"""King Arthur and the Round Table: a VenvLearning retelling for Grade 4. Chapters 1–6.
+"""King Arthur and the Round Table: a VenLearn retelling for Grade 4. Chapters 1–6.
 An original retelling of the public-domain Arthurian legends (Malory's Le Morte d'Arthur, 1485, and later retellings).
 Chapter titles match the Grade 4 ELA lessons."""
 

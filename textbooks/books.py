@@ -764,7 +764,7 @@ DATA_INTRO = {
                   "<b>Code It</b> boxes show the same task in <b>SAS</b>, <b>Python</b>, and <b>R</b>. Run at least one language every day, and rotate so you build all three.",
                   "<b>Watch and Explore</b> boxes suggest free videos and courses, plus optional DataCamp courses if you subscribe.",
                   "<b>On the Job</b> boxes connect each skill to assessment, research, and reporting work.",
-                  "Every exercise uses the VenvLearning data pack (exam.csv, survey.csv, and more), so your results match the answer key.",
+                  "Every exercise uses the VenLearn data pack (exam.csv, survey.csv, and more), so your results match the answer key.",
                   "Your practice pages, weekly quizzes, unit exams, and answer key are in your <b>Workbook</b>."]],
     "workbook": ["How to use this workbook",
                  "Every lesson in your textbook has matching practice here: a warm-up, practice problems, a coding exercise, and an exit question. "

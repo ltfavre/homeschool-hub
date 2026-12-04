@@ -22,7 +22,7 @@ class StudentTodo(CoordinatorEntity, TodoListEntity):
         super().__init__(coordinator)
         self.student_id = student["id"]
         self._attr_unique_id = f"{entry.entry_id}_{self.student_id}_tasks"
-        self._attr_device_info = {"identifiers": {(DOMAIN, self.student_id)}, "name": student["display_name"], "manufacturer":"VenvLearning", "model":f"Grade {student['grade']} school agenda"}
+        self._attr_device_info = {"identifiers": {(DOMAIN, self.student_id)}, "name": student["display_name"], "manufacturer":"VenLearn", "model":f"Grade {student['grade']} school agenda"}
 
     @property
     def available(self):
@@ -41,21 +41,21 @@ class StudentTodo(CoordinatorEntity, TodoListEntity):
         if original is None or item.status not in (TodoItemStatus.COMPLETED, TodoItemStatus.NEEDS_ACTION):
             raise HomeAssistantError("Only school task checkmarks can be changed")
         if item.summary is not None and item.summary != original["summary"]:
-            raise HomeAssistantError("Change lesson content in VenvLearning")
+            raise HomeAssistantError("Change lesson content in VenLearn")
         try:
             await self.coordinator.client.complete(original, item.status == TodoItemStatus.COMPLETED)
         except (InvalidAuth, ClientError, TimeoutError, ValueError) as error:
-            raise HomeAssistantError("The checkmark could not be saved to VenvLearning") from error
+            raise HomeAssistantError("The checkmark could not be saved to VenLearn") from error
         await self.coordinator.async_request_refresh()
 
 
 def student_device(entry, student):
-    return {"identifiers": {(DOMAIN, student["id"])}, "name": student["display_name"], "manufacturer": "VenvLearning", "model": f"Grade {student['grade']} school agenda"}
+    return {"identifiers": {(DOMAIN, student["id"])}, "name": student["display_name"], "manufacturer": "VenLearn", "model": f"Grade {student['grade']} school agenda"}
 
 STATUS_TEXT = {"late": "Late", "due_today": "Due today", "assigned": "Due", "turned_in": "Turned in", "graded": "Graded"}
 
 class StudentAssignments(CoordinatorEntity, TodoListEntity):
-    """Teacher-created assignments. Checking one off turns it in on VenvLearning."""
+    """Teacher-created assignments. Checking one off turns it in on VenLearn."""
     _attr_has_entity_name = True
     _attr_name = "Assignments"
     _attr_icon = "mdi:book-check-outline"
@@ -96,7 +96,7 @@ class StudentAssignments(CoordinatorEntity, TodoListEntity):
         try:
             await self.coordinator.client.complete_assignment(original, item.status == TodoItemStatus.COMPLETED)
         except (InvalidAuth, ClientError, TimeoutError, ValueError) as error:
-            raise HomeAssistantError("The checkmark could not be saved to VenvLearning") from error
+            raise HomeAssistantError("The checkmark could not be saved to VenLearn") from error
         await self.coordinator.async_request_refresh()
 
 SUBJECTS = {"math": "Math", "ela": "ELA", "science": "Science", "social": "Social Studies", "spanish": "Spanish", "art": "Art", "life": "Human Sciences", "computer": "Computer Science", "skills": "Life Skills"}

@@ -26,7 +26,7 @@ class StudentCalendar(CoordinatorEntity, CalendarEntity):
         super().__init__(coordinator)
         self.student_id = student["id"]
         self._attr_unique_id = f"{entry.entry_id}_{self.student_id}_calendar"
-        self._attr_device_info = {"identifiers": {(DOMAIN, self.student_id)}, "name": student["display_name"], "manufacturer":"VenvLearning", "model":f"Grade {student['grade']} school agenda"}
+        self._attr_device_info = {"identifiers": {(DOMAIN, self.student_id)}, "name": student["display_name"], "manufacturer":"VenLearn", "model":f"Grade {student['grade']} school agenda"}
 
     @property
     def available(self):

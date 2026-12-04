@@ -266,13 +266,13 @@ L10 = Lesson("7.10", "Quoting, Paraphrasing, and Citing Sources",
      Figure(lambda t: table(t, [["", "Example"], ["Original", "“The Black press informed readers, organized communities, and gave Harlem Renaissance writers a place to be heard.”"],
                                 ["Plagiarism (patchwriting)", "The Black press informed readers, organized people, and gave writers a place to be heard."], ["Paraphrase + citation", "By publishing news and new writing, Black newspapers built communities and helped writers find readers (“The Black Press”)."],
                                 ["Quotation + citation", "One historian notes that the Black press gave writers “a place to be heard” (“The Black Press”)."]], [1.6 * inch, 4.0 * inch], width=5.6 * inch, font_size=9)),
-     Text("For a works cited list, include the author (if known), title, publication, and date. Example: “The Black Press.” <i>Grade 7 ELA Textbook</i>, VenvLearning, 2027."),
+     Text("For a works cited list, include the author (if known), title, publication, and date. Example: “The Black Press.” <i>Grade 7 ELA Textbook</i>, VenLearn, 2027."),
      KeyIdea("Quote exactly or paraphrase completely, and always cite.")],
     [Problem("What is patchwriting?", "changing a few words of a source but keeping its structure; a form of plagiarism"), Problem("What goes in quotation marks?", "the exact words"), Problem("Does a paraphrase need a citation?", "Yes")],
     [S("Warm-Up", [SA("Plagiarism =", "using others' words or ideas as your own"), SA("Paraphrase =", "your own words and structure")], cols=2),
      S("Practice", [OR("Paraphrase and cite: “Charles S. Johnson believed that art and literature could change how Americans thought about race.”", "e.g. Johnson saw creative work as a way to shift public attitudes about race (“Charles S. Johnson: Building a Movement”).", lines=3),
                     OR("Quote and cite a short phrase from “The Great Migration.”", "Answers vary; exact words in quotes with title.", lines=2),
-                    OR("Write a works cited entry for “The Great Migration.”", "“The Great Migration.” Grade 7 ELA Textbook, VenvLearning, 2027.", lines=2)]),
+                    OR("Write a works cited entry for “The Great Migration.”", "“The Great Migration.” Grade 7 ELA Textbook, VenLearn, 2027.", lines=2)]),
      S("Exit Ticket", [OR("Explain why paraphrasing well is harder than quoting.", "You must fully restate ideas in your own words and structure while keeping meaning.", lines=2)])],
     te("Students quote, paraphrase, and cite.", "Quote or paraphrase data and conclusions while avoiding plagiarism; follow a standard citation format.", "Workbook Lesson 7.10",
        "A few words changed?", "Review sources.", ["Teach the chart."], "Your Turn 1–3.",
@@ -399,7 +399,7 @@ C3 = Check("Weekly Check 21: Integrating and Citing", [S("Read and answer", [
     OR("Quote and cite a phrase from the passage.", "e.g. Their Eyes Were Watching God is “now considered a classic of American literature” (“Zora Neale Hurston”).", lines=2),
     OR("Paraphrase the last sentence and cite it.", "e.g. Hurston's 1937 novel went out of print until scholars renewed interest in the 1970s; it is now a classic (“Zora Neale Hurston”).", lines=3),
     OR("Write a focused research question based on the passage.", "e.g. How did Hurston's folklore research shape her novels?", lines=2),
-    OR("Write a works cited entry for this passage.", "“Zora Neale Hurston.” Grade 7 ELA Textbook, VenvLearning, 2027.", lines=1)], passage=P_C21)], minutes=20)
+    OR("Write a works cited entry for this passage.", "“Zora Neale Hurston.” Grade 7 ELA Textbook, VenLearn, 2027.", lines=1)], passage=P_C21)], minutes=20)
 
 REVIEW = Check("Unit 7 Review", [
     S("Concepts", [SA("Renaissance =", "rebirth"), SA("Push factor example", "Jim Crow laws / violence / boll weevil"), SA("Extended metaphor in Dunbar's poem", "the mask"), SA("Patchwriting =", "plagiarism"),

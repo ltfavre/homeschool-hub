@@ -34,7 +34,7 @@ function renderDailyTasks() {
 
   const section = node("section", "", "agenda-card");
   section.id = "venvTasks";
-  section.append(node("p", "VENVLEARNING", "eyebrow"), node("h2", "Daily tasks"));
+  section.append(node("p", "VENLEARN", "eyebrow"), node("h2", "Daily tasks"));
 
   const list = node("ul");
   for (const task of tasks) {

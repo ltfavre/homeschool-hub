@@ -1,4 +1,4 @@
-"""Exports what the Tutor needs to know from the VenvLearning textbooks and Readers, one file per grade:
+"""Exports what the Tutor needs to know from the VenLearn textbooks and Readers, one file per grade:
 
     python tutor/export_knowledge.py OUT_DIR
 

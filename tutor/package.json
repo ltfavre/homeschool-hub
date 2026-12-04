@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Local AI tutor for the VenvLearning homeschool curriculum, one per child.",
+  "description": "Local AI tutor for the VenLearn homeschool curriculum, one per child.",
   "scripts": {
     "setup": "node setup.js",
     "start": "node server.js",

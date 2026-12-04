@@ -1,4 +1,4 @@
-"""A Christmas Carol for the Grade 7 Reader: VenvLearning's introduction, then Dickens's complete text (christmas_carol.txt),
+"""A Christmas Carol for the Grade 7 Reader: VenLearn's introduction, then Dickens's complete text (christmas_carol.txt),
 split into the sections the Grade 7 ELA lessons read in Units 1–2. Each section opens with Words to Know."""
 import os
 

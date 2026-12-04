@@ -41,7 +41,7 @@ class VenvLearningConfigFlow(ConfigFlow, domain=DOMAIN):
                     if self.context.get("source") == "reauth":
                         return self.async_update_reload_and_abort(self._get_reauth_entry(), data_updates={CONF_URL:url, CONF_TOKEN:token})
                     self._abort_if_unique_id_configured()
-                    return self.async_create_entry(title="VenvLearning", data={CONF_URL:url, CONF_TOKEN:token})
+                    return self.async_create_entry(title="VenLearn", data={CONF_URL:url, CONF_TOKEN:token})
         return self.async_show_form(step_id="user", data_schema=schema(user_input.get(CONF_URL) if user_input else "https://venvlearning.com"), errors=errors)
 
     async def async_step_reauth(self, entry_data):

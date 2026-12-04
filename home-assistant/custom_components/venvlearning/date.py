@@ -14,7 +14,7 @@ class SchoolDate(CoordinatorEntity, DateEntity):
     def __init__(self, coordinator, entry):
         super().__init__(coordinator)
         self._attr_unique_id = f"{entry.entry_id}_school_date"
-        self._attr_device_info = {"identifiers": {(DOMAIN, f"{entry.entry_id}_controls")}, "name": "VenvLearning", "manufacturer": "VenvLearning", "model": "School date controls"}
+        self._attr_device_info = {"identifiers": {(DOMAIN, f"{entry.entry_id}_controls")}, "name": "VenLearn", "manufacturer": "VenLearn", "model": "School date controls"}
 
     @property
     def native_value(self):

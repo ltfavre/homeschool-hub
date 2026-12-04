@@ -68,12 +68,14 @@ UNIT_MONDAYS = {
 # order with no gaps; each weekly check goes on the first Friday after the last lesson it covers, and the unit test on
 # the first Friday after the unit's last lesson (with the review as homework the day before).
 START = _dt.date(2026, 10, 27)
-LAST_DAY = _dt.date(2027, 8, 6)             # the school year runs into August (summer extension Jul 19 – Aug 6)
+LAST_DAY = _dt.date(2027, 8, 20)            # the school year runs into August (summer extension Jul 19 – Aug 20; restarted Dec 7 after a break)
 import json as _json, os as _os
 # Pacing adjustments for catch-up or working ahead: {"math4": {"2.5": "2026-12-01"}} means Lesson 2.5 of Grade 4 Math is
 # taught on Dec 1, 2026, and every later lesson follows on the next class days. Two lessons may share a date (doubling up).
 PACING_FILE = _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "pacing.json")
-BREAKS = [("2026-11-23", "2026-11-27"), ("2026-12-21", "2027-01-01"), ("2027-03-15", "2027-03-19")]
+# Weeks the family took off unplanned (school picked back up Dec 7, 2026; see pacing.json). The planner shows them as breaks.
+FAMILY_BREAKS = [("2026-11-16", "2026-11-20"), ("2026-11-30", "2026-12-04")]
+BREAKS = [("2026-11-23", "2026-11-27"), ("2026-12-21", "2027-01-01"), ("2027-03-15", "2027-03-19")] + FAMILY_BREAKS
 CLASS_DAYS = {"math": (0, 1, 2, 3), "ela": (0, 1, 2, 3), "spanish": (0, 1, 2, 3), "science": (0, 2), "art": (0, 2), "social": (1, 3)}
 
 

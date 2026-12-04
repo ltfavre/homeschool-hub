@@ -12,7 +12,7 @@ test('both grades have daily foundations, alternating core, one shared elective,
   if(date<'2026-10-26'){assert.notEqual(d.curriculum,'core-electives-v1');continue;}
   const wd=new Date(date+'T12:00Z').getUTCDay();const mapping=lib.weeks[`${g}-${d.module}-${d.week}`];
   assert.equal(d.curriculum,'core-electives-v1');
-  // Summer extension (Jul 19 – Aug 6, 2027): core textbooks only, no elective.
+  // Summer extension (Jul 19 – Aug 20, 2027): core textbooks only, no elective.
   if(date>'2027-07-16'){assert.equal(d.elective,null);assert.deepEqual(d.subjects,wd===5?['review']:['math','ela',wd===1||wd===3?'science':'social']);for(const s of d.subjects)assert.ok(taskForSubject(d,s),date+s);count++;continue;}
   assert.equal(d.elective.title,grades[g==='4'?'7':'4'].elective.title);
   const expected=['math','ela',wd===1||wd===3?'science':'social'];if(hasLesson(g,date,'art')&&d.elective.subject!=='art')expected.push('art');expected.push(d.elective.subject);
@@ -37,7 +37,7 @@ test('six-week art block excludes Thanksgiving, has exact daily publisher pages 
   assert.match(refs[0].resource_id,/ckva-[47]-sab/);assert.ok(refs[0].pdf[0]>=8);assert.ok(refs[0].pdf[1]<=(g==='4'?86:94));
   assert.ok(readingsForDay(p,date,true).every(r=>lib.resources[r.resource_id].teacher_only));n++;
  }
- assert.equal(n,48);
+ assert.equal(n,32);   // 48 planned; the Nov 16–20 and Nov 30–Dec 4 family breaks removed 16
  for(const e of index.assessments.filter(e=>e.date>='2026-10-26')){assert.equal(e.curriculum,'core-electives-v1');assert.match(e.student,/kind=work/);assert.match(e.key,/kind=keys/);}
 });
 test('Math and ELA readings select the correct daily lesson and Spanish is gone for the year',()=>{
@@ -50,7 +50,7 @@ test('planner and curriculum agree with every daily subject list and keep school
  for(const p of planner.plans)for(const w of p.weeks)if(w.start>='2026-10-26')for(let i=0;i<5;i++){
   const dt=new Date(w.start+'T12:00Z');dt.setUTCDate(dt.getUTCDate()+i);const d=days[dt.toISOString().slice(0,10)][p.grade];assert.deepEqual(w.subjects_by_day[i],d.subjects);assert.equal(w.days[i],d.tasks);
  }
- assert.equal(planner.calendar.end,'2027-08-06');assert.ok(!planner.calendar.breaks.some(b=>b[0]==='2027-07-19'));assert.equal(lib.rotation.blocks.at(-1).weeks,4);assert.equal(lib.rotation.blocks.at(-1).partial,true);
+ assert.equal(planner.calendar.end,'2027-08-20');assert.ok(planner.calendar.breaks.some(b=>b[0]==='2026-11-16'&&b[2]==='Family Break'));assert.equal(days['2026-11-30'],undefined);assert.ok(!planner.calendar.breaks.some(b=>b[0]==='2027-07-19'));assert.equal(lib.rotation.blocks.at(-1).weeks,4);assert.equal(lib.rotation.blocks.at(-1).partial,true);
  const safe=studentResourceLibrary(lib);assert.ok(!safe.resources['ckva-4-tg']);assert.ok(safe.resources['ckva-4-sab']);
 });
 test('Home Assistant feed reflects both grades with four weekday tasks and no stale elective tasks',async()=>{

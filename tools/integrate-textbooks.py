@@ -345,6 +345,25 @@ def extend_year(days, lib, planner, ic, keys):
     return added
 
 
+def family_breaks(days, lib, planner, ic, keys):
+    """Weeks the family took off unplanned (sched.FAMILY_BREAKS) become breaks like Thanksgiving: no daily packets, no
+    planner or curriculum week, and a labeled break on the calendar. Returns the number of days removed."""
+    import datetime as dt
+    gone = 0
+    for a, b in sched.FAMILY_BREAKS:
+        for d in [k for k in days if a <= k <= b]:
+            days.pop(d); keys.pop(d, None); gone += 1
+        for pl in planner["plans"]:
+            drop = [w for w in pl["weeks"] if a <= w["start"] <= b]
+            for w in drop: lib["weeks"].pop(f"{pl['grade']}-{pl['module']}-{w['number']}", None)
+            pl["weeks"] = [w for w in pl["weeks"] if w not in drop]
+        ic["weeks"] = [w for w in ic["weeks"] if not a <= w["start"] <= b]
+        if not any(x[0] == a for x in planner["calendar"]["breaks"]):
+            planner["calendar"]["breaks"].append([a, b, "Family Break"])
+    planner["calendar"]["breaks"].sort()
+    return gone
+
+
 def main():
     days, lib = load("daily-packets.json"), load("planner-resources.json")
     planner, ic = load("planner-data.json"), load("integrated-curriculum.json")
@@ -501,6 +520,7 @@ def main():
                               "access": "Included", "teacher": False, "weeks": weeks, "note": r["note"]})
     books_lib["items"] = new_items + books_lib["items"]
 
+    print("family break days removed:", family_breaks(days, lib, planner, ic, keys))
     save("daily-packets.json", days); save("planner-resources.json", lib); save("planner-data.json", planner); save("integrated-curriculum.json", ic); save("daily-practice-keys.json", keys)
     json.dump(books_lib, open(os.path.join(ROOT, "books-library.json"), "w"), ensure_ascii=False, indent=1)
     json.dump({"generated": "2026-10-27", "cover_pages": COVER_PAGES, "grades": schedule}, open(os.path.join(ROOT, "textbook-schedule.json"), "w"), ensure_ascii=False, separators=(",", ":"))

@@ -1,4 +1,4 @@
-"""Native student calendars and daily checklists for VenvLearning."""
+"""Native student calendars and daily checklists for VenLearn."""
 from homeassistant.const import Platform
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from .api import VenvClient

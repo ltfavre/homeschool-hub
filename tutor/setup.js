@@ -33,7 +33,7 @@ function askHidden(q) {   // reads the API key without echoing it
   });
 }
 
-console.log(`VenvLearning Tutor setup. Private data folder: ${DATA_DIR}\n`);
+console.log(`VenLearn Tutor setup. Private data folder: ${DATA_DIR}\n`);
 const children = [];
 for (const grade of [4, 7]) {
   const prev = (old.children || []).find(c => c.grade === grade);

@@ -1,6 +1,6 @@
 // What Home Assistant shows the kids: teacher-created assignments, this module's reading,
 // and shared documents. Files are opened through short-lived signed links, so a shared
-// family tablet never needs a VenvLearning login.
+// family tablet never needs a VenLearn login.
 import { ensureTeacherTables, fileResponse } from './teacher-tools.js';
 
 const LINK_DAYS = 7;

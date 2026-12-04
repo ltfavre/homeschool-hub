@@ -22,13 +22,13 @@ res = load("planner-resources.json")
 res["resources"][STUDENT] = {
     "title": TITLE + ": Medieval Art and Architecture (student lesson)",
     "url": "/downloads/integrated/grade4-art-medieval-student.pdf",
-    "provider": "VenvLearning", "kind": "Printable book / activity", "access": "Free printable PDF",
+    "provider": "VenLearn", "kind": "Printable book / activity", "access": "Free printable PDF",
     "note": "One-lesson overview: reading, vocabulary, five questions, and two art activities (7 pages).",
     "teacher_only": False, "reviewed": "2026-10-26"}
 res["resources"][TEACHER] = {
     "title": TITLE + ": parent copy with answer guide",
     "url": "/downloads/integrated/grade4-art-medieval-teacher.pdf",
-    "provider": "VenvLearning", "kind": "Teacher guide", "access": "Parent only",
+    "provider": "VenLearn", "kind": "Teacher guide", "access": "Parent only",
     "note": "Same lesson as the student copy plus the answer guide and teaching notes on page 8.",
     "teacher_only": True, "reviewed": "2026-10-26"}
 day = load("daily-packets.json")[DATE][GRADE]

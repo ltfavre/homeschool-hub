@@ -238,7 +238,7 @@
       const subject = params.get("subject");
       course = L.courses(ctx).find((c) => c.subject === subject);
       if (!course) { $("status").textContent = "That course isn't available for this student."; return; }
-      document.title = `${course.name} · VenvLearning`;
+      document.title = `${course.name} · VenLearn`;
       $("courseTitle").textContent = course.name;
       $("crumb").textContent = `GRADE ${course.grade} · ${ctx.student.display_name.toUpperCase()}`;
       const q = ctx.me.role === "parent" ? `?student=${encodeURIComponent(ctx.student.id)}` : "";

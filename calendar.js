@@ -93,7 +93,7 @@
   function ics() {
     const esc = (t) => String(t).replace(/([,;\\])/g, "\\$1").replace(/\n/g, "\\n");
     const nextDay = (d) => { const x = new Date(d + "T12:00:00Z"); x.setUTCDate(x.getUTCDate() + 1); return x.toISOString().slice(0, 10).replaceAll("-", ""); };
-    const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//VenvLearning//Calendar//EN", "CALSCALE:GREGORIAN"];
+    const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//VenLearn//Calendar//EN", "CALSCALE:GREGORIAN"];
     const add = (date, title, note, id) => lines.push("BEGIN:VEVENT", `UID:${id}@venvlearning`, `DTSTAMP:${ctx.today.replaceAll("-", "")}T000000Z`, `DTSTART;VALUE=DATE:${date.replaceAll("-", "")}`, `DTEND;VALUE=DATE:${nextDay(date)}`, `SUMMARY:${esc(title)}`, ...(note ? [`DESCRIPTION:${esc(note)}`] : []), "END:VEVENT");
     for (const date of Object.keys(ctx.daily).sort()) {
       const rec = ctx.daily[date]?.[ctx.student.grade], as = L.assessOn(ctx, date);
@@ -103,7 +103,7 @@
     lines.push("END:VCALENDAR");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([lines.join("\r\n")], { type: "text/calendar" }));
-    a.download = `venvlearning-${ctx.student.display_name.replace(/\W+/g, "-")}.ics`;
+    a.download = `venlearn-${ctx.student.display_name.replace(/\W+/g, "-")}.ics`;
     a.click();
     URL.revokeObjectURL(a.href);
   }

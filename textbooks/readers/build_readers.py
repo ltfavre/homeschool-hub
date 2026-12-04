@@ -5,7 +5,7 @@
 SOURCE_DIR holds the Core Knowledge Readers (Creative Commons BY-NC-SA) downloaded from coreknowledge.org:
     venv-CKLA_G4U8_Treasure_Island_Reader.pdf,
     venv-CC_StrangeCaseOfDrJekyllAndMrHyde_Reader.pdf, venv-CC_TheTimeMachine_Reader.pdf
-King Arthur (Grade 4), A Christmas Carol (Grade 7: Dickens's public-domain text with VenvLearning's introduction), and the
+King Arthur (Grade 4), A Christmas Carol (Grade 7: Dickens's public-domain text with VenLearn's introduction), and the
 Harlem Renaissance anthology (Grade 7) are typeset here (readers/arthur_*.py, readers/carol.py, readers/harlem.py).
 
 Writes downloads/textbooks/grade{4,7}-ela-reader.pdf and grade{4,7}-ela-reader.index.json. The index maps every Reader
@@ -79,7 +79,7 @@ def part_doc(path, running, story):
         text(c, PAGE_W / 2, 0.5 * inch, str(n), "BodySemi", 10, DARK, "c")
         c.restoreState()
     doc = BaseDocTemplate(path, pagesize=(PAGE_W, PAGE_H), leftMargin=M, rightMargin=M, topMargin=0.95 * inch, bottomMargin=0.85 * inch,
-                          title=running, author="VenvLearning")
+                          title=running, author="VenLearn")
     doc.addPageTemplates([PageTemplate("p", [Frame(M, 0.85 * inch, PAGE_W - 2 * M, PAGE_H - 1.8 * inch, id="f")], onPage=page)])
     doc.build(story)
 
@@ -99,7 +99,7 @@ def build_arthur(path):
         "The legends of King Arthur were told and retold for hundreds of years in Britain and France. The most famous early collection is "
         "Le Morte d'Arthur (The Death of Arthur), written by Sir Thomas Malory and printed in 1485. Later writers, including Sidney Lanier, "
         "Howard Pyle, and Mary Macgregor, retold the stories for young readers.",
-        "This VenvLearning retelling follows Malory's version of the legends, chapter by chapter, in language written for fourth-grade readers. "
+        "This VenLearn retelling follows Malory's version of the legends, chapter by chapter, in language written for fourth-grade readers. "
         "Some events have been simplified or told gently. Names follow the older spellings (Guenevere, Gawaine) used in many classic retellings; "
         "you may also see Guinevere and Gawain in other books.",
         "Want to read more? Stories of King Arthur's Knights, Told to the Children by Mary Macgregor (1905) and The Boy's King Arthur by "
@@ -125,7 +125,7 @@ def build_carol(path):
     story += [PageBreak(), Mark("end", log), Spacer(1, 30), Paragraph("ABOUT THIS TEXT", S["eyebrow"]), Rule(), Spacer(1, 6)] + [Paragraph(escape(p), S["small"]) for p in [
         "A Christmas Carol was first published in London by Chapman and Hall on December 19, 1843, and is in the public domain. This part reprints Dickens's "
         "complete text, including his short preface, with modern quotation marks. British spellings (colour, spectre, meagre) are kept.",
-        "The introduction, character list, and Words to Know were written for VenvLearning.",
+        "The introduction, character list, and Words to Know were written for VenLearn.",
         "Want more? Dickens's public reading version, which he cut down to perform on stage, and many illustrated editions are free in the public domain, "
         "and there are many stage and film versions to compare with the book."]]
     story.insert(0, Paragraph("<i>I have endeavoured in this Ghostly little book, to raise the Ghost of an Idea, which shall not put my readers out of humour with themselves, "
@@ -158,7 +158,7 @@ def build_harlem(path):
                 story.append(KeepTogether(head + [Paragraph(escape(x["paras"][0]), S["body7"])]))
                 story += [Paragraph(escape(p), S["body7"]) for p in x["paras"][1:]]
     story += [PageBreak(), Mark("end", log), Spacer(1, 30), Paragraph("SOURCES", S["eyebrow"]), Rule(), Spacer(1, 6)] + [Paragraph(escape(p), S["small"]) for p in [
-        "The background sections in this anthology were written for VenvLearning. Every poem and essay excerpt was first published in 1930 or earlier "
+        "The background sections in this anthology were written for VenLearn. Every poem and essay excerpt was first published in 1930 or earlier "
         "and is in the public domain in the United States. The texts follow the first book editions as transcribed on Wikisource "
         "(en.wikisource.org): Paul Laurence Dunbar, Lyrics of Lowly Life (1896) and Lyrics of the Hearthside (1899); Claude McKay, Harlem Shadows (1922); "
         "Georgia Douglas Johnson, The Heart of a Woman (1918) and Bronze (1922); Langston Hughes, The Weary Blues (1926); Countee Cullen, Color (1925); "
@@ -199,7 +199,7 @@ def page_offset(path):
     """PDF page index (1-based) minus printed page number, by the most common value over pages that show a number."""
     n = len(pikepdf.open(path).pages); c = collections.Counter()
     for i in range(1, n + 1):
-        t = subprocess.run(["pdftotext", "-f", str(i), "-l", str(i), "-layout", path, "-"], capture_output=True, text=True).stdout
+        t = subprocess.run(["pdftotext", "-f", str(i), "-l", str(i), "-layout", path, "-"], capture_output=True, text=True, encoding="utf-8", errors="replace").stdout
         ls = [l.strip() for l in t.splitlines() if l.strip()]
         for l in ls[:1] + ls[-1:]:
             m = re.match(r"^(\d{1,3})\s{2,}", l) or re.search(r"\s{2,}(\d{1,3})$", l) or re.fullmatch(r"(\d{1,3})", l)
@@ -231,7 +231,7 @@ def draw_title_page(c, g, parts):
     c.setFillColor(IVORY); c.rect(0, 0, PAGE_W, PAGE_H, fill=1, stroke=0)
     c.setFillColor(MAIN); c.rect(0, PAGE_H - 3.2 * inch, PAGE_W, 3.2 * inch, fill=1, stroke=0)
     covers.stripe(c, PAGE_H - 3.2 * inch - 8, 8, INK)
-    text(c, M, PAGE_H - 1.1 * inch, "VENVLEARNING", "BodySemi", 12, WHITE)
+    text(c, M, PAGE_H - 1.1 * inch, "VENLEARN", "BodySemi", 12, WHITE)
     text(c, M, PAGE_H - 2.0 * inch, f"Grade {g} Reader", "Display", 44, WHITE)
     text(c, M, PAGE_H - 2.55 * inch, "English Language Arts  ·  2026–2027", "BodyMed", 14, covers.BLUSH)
     y = PAGE_H - 4.2 * inch
@@ -252,7 +252,7 @@ def front_matter(path, g, parts, units):
         "When a lesson says <b>Read in your Reader</b>, find the part and the pages it names, then read with the lesson's question in mind.",
         "This book has " + {2: "two", 3: "three", 4: "four"}[len(parts)] + " parts. <b>Each part keeps its own page numbers</b>, so the pages in a lesson always "
         "go with the part named. For example, “Reader: " + parts[0]["short"] + ", pp. 3–9” means pages 3 to 9 of " + parts[0]["title"] + ".",
-        "Reading on a screen? Use the bookmarks to jump to any part or chapter, or open the lesson links on VenvLearning, which go straight to the right page."]:
+        "Reading on a screen? Use the bookmarks to jump to any part or chapter, or open the lesson links on VenLearn, which go straight to the right page."]:
         story.append(Paragraph(p, S["body7"]))
     story += [Spacer(1, 10), Paragraph("WHICH UNITS READ WHAT", S["eyebrow"])]
     rows = [[Paragraph("<b>Units</b>", S["small"]), Paragraph("<b>Reading</b>", S["small"])]] + [[Paragraph(a, S["small"]), Paragraph(b, S["small"])] for a, b in units]
@@ -274,7 +274,7 @@ def front_matter(path, g, parts, units):
                                    "illustrations were compressed. This part may be shared for non-commercial purposes under the same license.", S["small"]))
         else:
             story.append(Paragraph(f"<b>{escape(p['title'])}</b>. {escape(p['credit'])}", S["small"]))
-    story.append(Paragraph("This Reader was assembled by VenvLearning for home use. It is not sold. The Core Knowledge Foundation does not endorse VenvLearning.", S["small"]))
+    story.append(Paragraph("This Reader was assembled by VenLearn for home use. It is not sold. The Core Knowledge Foundation does not endorse VenLearn.", S["small"]))
 
     def first(c, d):
         c.saveState()
@@ -303,7 +303,7 @@ def divider(path, k, p, units):
         para = Paragraph(escape(f"From the {p['ck']['source']}. © Core Knowledge Foundation. {p['ck']['license']}. "
                                 "This part keeps its original page numbers."), ParagraphStyle("d2", parent=st, fontSize=9.5, leading=13, textColor=covers.BLUSH))
         _, h = para.wrap(PAGE_W - 2 * M, 300); para.drawOn(c, M, 1.45 * inch)
-    text(c, M, 0.55 * inch, "VENVLEARNING  ·  ENGLISH LANGUAGE ARTS READER", "BodySemi", 9, WHITE)
+    text(c, M, 0.55 * inch, "VENLEARN  ·  ENGLISH LANGUAGE ARTS READER", "BodySemi", 9, WHITE)
     c.showPage(); c.save()
 
 
@@ -311,7 +311,7 @@ def reader_covers(g, path):
     """Front and back covers in the ELA series style; the back cover shows the four-book set."""
     covers.KIND_BLURB["reader"] = ("This <b>Student Reader</b> holds every story, play, novel, and anthology selection the year's lessons read, in one book. "
                                    "Each part keeps its own page numbers, and every ELA lesson names the part and pages to read.")
-    covers.INSIDE["reader"] = {4: ["King Arthur and the Round Table: 22 chapters, retold by VenvLearning", "Treasure Island (Core Knowledge Reader)",
+    covers.INSIDE["reader"] = {4: ["King Arthur and the Round Table: 22 chapters, retold by VenLearn", "Treasure Island (Core Knowledge Reader)",
                                    "Words to Know for every chapter", "Lesson-by-lesson page references"],
                                7: ["A Christmas Carol, by Charles Dickens", "Strange Case of Dr. Jekyll and Mr. Hyde", "The Time Machine, by H. G. Wells",
                                    "Voices of the Harlem Renaissance: an anthology"]}[g]
@@ -356,7 +356,7 @@ def assemble(g, parts, units_rows, out_pdf):
                 if title.endswith(p["title"]):
                     item.children = [pikepdf.OutlineItem(n, pp - 1) for n, pp in p["outline_children"]]
             ol.root.append(item)
-    out.docinfo["/Title"] = f"Grade {g} ELA Reader"; out.docinfo["/Author"] = "VenvLearning"
+    out.docinfo["/Title"] = f"Grade {g} ELA Reader"; out.docinfo["/Author"] = "VenLearn"
     out.save(out_pdf, compress_streams=True, object_stream_mode=pikepdf.ObjectStreamMode.generate)
     return index_parts
 
@@ -376,23 +376,23 @@ def main(src_dir, grades=(4, 7)):
                     toc=toc, sections={n: (a, b) for n, (a, b) in CK_SECTIONS[key].items()}, units=units)
 
     ka_secs = {f"Chapter {i}": (ka[i], (ka[i + 1] - 1) if i < len(CHAPTERS) else ka["end"] - 1) for i in range(1, len(CHAPTERS) + 1)}
-    ka_part = dict(key="arthur", title="King Arthur and the Round Table", short="King Arthur", author="Retold by VenvLearning from the medieval legends",
+    ka_part = dict(key="arthur", title="King Arthur and the Round Table", short="King Arthur", author="Retold by VenLearn from the medieval legends",
                    title_lines=["King Arthur", "and the Round Table"], pdf=ka_pdf, offset=0,
                    toc=[(f"Chapter {i}: {c['title']}", ka[i]) for i, c in enumerate(CHAPTERS, 1)], sections=ka_secs,
-                   credit="A VenvLearning retelling of the Arthurian legends (Sir Thomas Malory, Le Morte d'Arthur, 1485). © 2026 VenvLearning.",
+                   credit="A VenLearn retelling of the Arthurian legends (Sir Thomas Malory, Le Morte d'Arthur, 1485). © 2026 VenLearn.",
                    units="Read in Units 1–3 and 7–9: one chapter each week, from the birth of Arthur to the end of the Round Table.")
     titles = [s["title"] for s in SECTIONS]
     hr_secs = {t: (hr[t], (hr[titles[i + 1]] - 1) if i + 1 < len(titles) else hr["end"] - 1) for i, t in enumerate(titles)}
-    hr_part = dict(key="harlem", title="Voices of the Harlem Renaissance", short="Harlem Renaissance", author="An anthology, with background by VenvLearning",
+    hr_part = dict(key="harlem", title="Voices of the Harlem Renaissance", short="Harlem Renaissance", author="An anthology, with background by VenLearn",
                    title_lines=["Voices of the", "Harlem Renaissance"], pdf=hr_pdf, offset=0, toc=[(t, hr[t]) for t in titles], sections=hr_secs,
-                   credit="Background sections © 2026 VenvLearning. All poems and essay excerpts were published in 1930 or earlier and are in the public domain in the United States; see Sources at the end of the part.",
+                   credit="Background sections © 2026 VenLearn. All poems and essay excerpts were published in 1930 or earlier and are in the public domain in the United States; see Sources at the end of the part.",
                    units="Read in Units 7 and 9: history, background, and the poems and essays of the movement.")
     cc_names = [INTRO["title"]] + [s["name"] for s in CC_SECTIONS]
     cc_secs = {n: (cc[n], (cc[cc_names[i + 1]] - 1) if i + 1 < len(cc_names) else cc["end"] - 1) for i, n in enumerate(cc_names)}
     cc_part = dict(key="carol", title="A Christmas Carol", short="A Christmas Carol", author="Charles Dickens", title_lines=["A Christmas", "Carol"], pdf=cc_pdf, offset=0,
                    toc=[(INTRO["title"], cc[INTRO["title"]])] + [(f"{s['stave'].title().replace(', Continued', ', continued')}: {s['title']}", cc[s["name"]]) for s in CC_SECTIONS],
                    sections=cc_secs, units="Read in Units 1–2: the complete story, stave by stave, from Marley's Ghost to The End of It.",
-                   credit="Charles Dickens, A Christmas Carol (1843), complete text, public domain. Introduction, character list, and Words to Know © 2026 VenvLearning.")
+                   credit="Charles Dickens, A Christmas Carol (1843), complete text, public domain. Introduction, character list, and Words to Know © 2026 VenLearn.")
     g4 = [ka_part, ck_part("treasure", "Treasure Island", ["Treasure Island"], "Read in Units 4–6: nine chapters of the adventure, plus “The Voyage” and “Blackbeard.”")] if 4 in grades else []
     g7 = [cc_part,
           ck_part("jekyll", "Jekyll and Hyde", ["Strange Case of", "Dr. Jekyll", "and Mr. Hyde"], "Read in Units 3–4: the complete novella, chapter by chapter."),

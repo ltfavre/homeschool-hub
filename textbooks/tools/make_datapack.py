@@ -1,4 +1,4 @@
-"""Builds the VenvLearning Data Science & Psychometrics data pack (synthetic, reproducible; seed 2026).
+"""Builds the VenLearn Data Science & Psychometrics data pack (synthetic, reproducible; seed 2026).
 
 python3 textbooks/tools/make_datapack.py   ->  textbooks/data/*.csv  (+ README.txt)
 
@@ -142,7 +142,7 @@ files = {"exam.csv": exam, "exam_key.csv": key, "examinees.csv": examinees, "exa
          "examinees_formB.csv": examineesB, "survey.csv": survey, "learners.csv": learners, "ratings.csv": ratings, "messy_enrollment.csv": messy}
 for name, df in files.items():
     df.to_csv(os.path.join(OUT, name), index=False)
-open(os.path.join(OUT, "README.txt"), "w").write("""VenvLearning Data Science & Psychometrics data pack
+open(os.path.join(OUT, "README.txt"), "w").write("""VenLearn Data Science & Psychometrics data pack
 All data are simulated (seed 2026). No real people are represented.
 
 exam.csv              600 examinees x 30 multiple-choice items (letters A-D; blank = omitted), Form A

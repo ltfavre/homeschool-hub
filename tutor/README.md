@@ -1,4 +1,4 @@
-# VenvLearning Tutor
+# VenLearn Tutor
 
 A personal AI tutor for each child, running on the family computer and opened from the Home Assistant School tablet.
 

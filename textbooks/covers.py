@@ -1,4 +1,4 @@
-"""Front and back covers for VenvLearning textbooks, workbooks, and teacher editions.
+"""Front and back covers for VenLearn textbooks, workbooks, and teacher editions.
 
 make_covers(book, kind, path) writes a two-page PDF (front, back); attach(book, kind, pdf_path) wraps an
 existing book PDF with them, padding so the back cover lands on an even page for duplex printing."""
@@ -296,7 +296,7 @@ def front(c, book, kind):
     else:
         c.setFillColor(t.dark); c.rect(0, 0, 0.32 * inch, PAGE_H, fill=1, stroke=0)
     # top: wordmark and badge
-    text(c, M + 0.2 * inch, PAGE_H - 0.95 * inch, "VENVLEARNING", "BodySemi", 12, pal["ink"])
+    text(c, M + 0.2 * inch, PAGE_H - 0.95 * inch, "VENLEARN", "BodySemi", 12, pal["ink"])
     c.setFillColor(GOLD); c.rect(M + 0.2 * inch, PAGE_H - 1.08 * inch, 60, 3, fill=1, stroke=0)
     lab = KIND_LABEL[kind].upper(); bw = stringWidth(lab, "BodyBold", 11) + 34
     kind_badge(c, PAGE_W - M - bw, PAGE_H - 1.08 * inch, kind)
@@ -344,7 +344,7 @@ def mini_cover(c, x, y, w, h, book, kind, here):
     fs = min(12, min((w - 40) / stringWidth(ln, "Display", 1) for ln in words))
     for k, ln in enumerate(words):
         text(c, x + 12, y + h * 0.62 - k * (fs + 1), ln, "Display", fs, pal["ink"])
-    text(c, x + 12, y + h - 16, "VENVLEARNING", "BodySemi", 5.5, pal["ink"])
+    text(c, x + 12, y + h - 16, "VENLEARN", "BodySemi", 5.5, pal["ink"])
     lab = KIND_LABEL[kind].replace("Student ", "")
     text(c, x + w / 2, y - 14, lab, "BodySemi", 9, INK, "c")
     if here:
@@ -404,7 +404,7 @@ def back(c, book, kind):
     # footer band
     c.setFillColor(t.dark); c.rect(0, 0, PAGE_W - 0.32 * inch, 0.95 * inch, fill=1, stroke=0)
     stripe(c, 0.95 * inch, 8, INK)
-    text(c, M, 0.48 * inch, "VENVLEARNING", "BodySemi", 12, WHITE)
+    text(c, M, 0.48 * inch, "VENLEARN", "BodySemi", 12, WHITE)
     c.setFillColor(GOLD); c.rect(M, 0.38 * inch, 54, 2.5, fill=1, stroke=0)
     text(c, PAGE_W - M - 0.3 * inch, 0.48 * inch, f"{book.audience}  ·  {SHORT[book.subject]}  ·  {KIND_LABEL[kind]}", "Body", 9.5, colors.Color(1, 1, 1, alpha=0.85), "r")
 
@@ -412,7 +412,7 @@ def back(c, book, kind):
 def make_covers(book, kind, path=None):
     buf = path or io.BytesIO()
     c = _canvas.Canvas(buf, pagesize=(PAGE_W, PAGE_H))
-    c.setTitle(f"{book.audience} {SHORT[book.subject]} · {KIND_LABEL[kind]} · Covers"); c.setAuthor("VenvLearning")
+    c.setTitle(f"{book.audience} {SHORT[book.subject]} · {KIND_LABEL[kind]} · Covers"); c.setAuthor("VenLearn")
     front(c, book, kind); c.showPage(); back(c, book, kind); c.showPage(); c.save()
     return buf
 

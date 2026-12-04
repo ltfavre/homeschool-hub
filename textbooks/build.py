@@ -1,4 +1,4 @@
-"""Build VenvLearning textbooks.  python3 textbooks/build.py math4 [--out DIR]"""
+"""Build VenLearn textbooks.  python3 textbooks/build.py math4 [--out DIR]"""
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from engine import Book
@@ -28,7 +28,7 @@ _BOOKS = {
     "art4": lambda: Book("art", 4, "Grade 4 Art", units("art4")),
     "art7": lambda: Book("art", 7, "Grade 7 Art", units("art7")),
     "data": lambda: Book("data", "pro", "Data Science & Psychometrics", units("data"), audience="Professional Learning", kinds=("textbook", "workbook"),
-                         medal=("YEAR", "1"), tagline="A VenvLearning professional learning curriculum", year_label="Professional Learning"),
+                         medal=("YEAR", "1"), tagline="A VenLearn professional learning curriculum", year_label="Professional Learning"),
 }
 
 # Student books are dated on the family's school calendar (see content/sched.py); the parent's book keeps its own pacing.

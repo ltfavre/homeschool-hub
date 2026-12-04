@@ -234,10 +234,10 @@ async function fetchVenvlearningTasks(env, startDate, endDate) {
   const adapterUrl = clean(env.VENVLEARNING_ADAPTER_URL);
   const authToken = clean(env.VENVLEARNING_API_TOKEN);
   if (!adapterUrl && !baseUrl) {
-    throw new Error("VenvLearning source is not configured. Set VENVLEARNING_API_BASE_URL or VENVLEARNING_ADAPTER_URL.");
+    throw new Error("VenLearn source is not configured. Set VENVLEARNING_API_BASE_URL or VENVLEARNING_ADAPTER_URL.");
   }
   if (!authToken) {
-    throw new Error("VenvLearning source is missing credentials. Set VENVLEARNING_API_TOKEN.");
+    throw new Error("VenLearn source is missing credentials. Set VENVLEARNING_API_TOKEN.");
   }
 
   const endpoint = adapterUrl || `${baseUrl.replace(/\/$/, "")}/daily-tasks`;
@@ -252,11 +252,11 @@ async function fetchVenvlearningTasks(env, startDate, endDate) {
     }
   });
   if (!response.ok) {
-    throw new Error(`VenvLearning request failed (${response.status}) at ${url.pathname}`);
+    throw new Error(`VenLearn request failed (${response.status}) at ${url.pathname}`);
   }
   const contentType = response.headers.get("content-type") || "";
   if (!contentType.toLowerCase().includes("application/json")) {
-    throw new Error("VenvLearning response was not JSON. Configure VENVLEARNING_ADAPTER_URL for non-API integrations.");
+    throw new Error("VenLearn response was not JSON. Configure VENVLEARNING_ADAPTER_URL for non-API integrations.");
   }
   return response.json();
 }
@@ -275,7 +275,7 @@ async function syncVenvlearningDailyTasks(env, syncRange) {
     ).all();
     const users = usersResult.results || [];
     if (!users.length) {
-      throw new Error("No active student accounts are available for VenvLearning task mapping.");
+      throw new Error("No active student accounts are available for VenLearn task mapping.");
     }
 
     const payload = await fetchVenvlearningTasks(env, syncRange.start_date, syncRange.end_date);
@@ -323,7 +323,7 @@ async function syncVenvlearningDailyTasks(env, syncRange) {
       WHERE id=?
     `).bind(epoch(), JSON.stringify(summary), logId).run();
 
-    console.info("VenvLearning sync summary", summary);
+    console.info("VenLearn sync summary", summary);
     return {
       ok: true,
       summary,
@@ -342,7 +342,7 @@ async function syncVenvlearningDailyTasks(env, syncRange) {
       SET finished_at=?, error_message=?
       WHERE id=?
     `).bind(epoch(), message, logId).run();
-    console.error("VenvLearning sync failed", message);
+    console.error("VenLearn sync failed", message);
     throw error;
   }
 }
@@ -710,7 +710,7 @@ async function authRoute(request,env,user,url){
    const result=await syncVenvlearningDailyTasks(env,range);
    return familyJson(result);
   }catch(error){
-   return familyJson({ok:false,error:error.message||'VenvLearning sync failed'},502);
+   return familyJson({ok:false,error:error.message||'VenLearn sync failed'},502);
   }
  }
  if(!user)return familyJson({error:'Please sign in.'},401);

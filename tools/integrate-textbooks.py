@@ -1,4 +1,4 @@
-"""Put the VenvLearning textbooks, workbooks, and teacher editions into the site's plan.
+"""Put the VenLearn textbooks, workbooks, and teacher editions into the site's plan.
 
 Run after building the books (python3 textbooks/build_all.py):
 
@@ -161,13 +161,13 @@ def resources_for(book):
         name = book.title if book.subject != "data" else "Data Science & Psychometrics"
         out[rid(book, kind)] = {
             "title": f"{name}: {KIND_TITLE[kind] if book.subject != 'data' else kind.title()}",
-            "url": f"{DL}/{stem(book)}-{kind}.pdf", "provider": "VenvLearning", "kind": "Teacher guide" if kind == "teacher" else "Textbook",
+            "url": f"{DL}/{stem(book)}-{kind}.pdf", "provider": "VenLearn", "kind": "Teacher guide" if kind == "teacher" else "Textbook",
             "access": "Parent only" if kind == "teacher" or book.subject == "data" else "Included",
             "note": {"textbook": "The lesson to read together each day.", "workbook": "Practice pages, weekly checks, and tests for every lesson.",
                      "teacher": "Lesson plans, timing, and answer keys for every workbook page, check, and test."}[kind],
             "teacher_only": kind == "teacher" or book.subject == "data", "reviewed": "2026-10-27"}
     if book.subject == "ela" and reader_index(book.grade):
-        out[rid(book, "reader")] = {"title": f"Grade {book.grade} ELA Reader", "url": f"{DL}/{stem(book)}-reader.pdf", "provider": "VenvLearning",
+        out[rid(book, "reader")] = {"title": f"Grade {book.grade} ELA Reader", "url": f"{DL}/{stem(book)}-reader.pdf", "provider": "VenLearn",
                                     "kind": "Textbook", "access": "Included", "teacher_only": False, "reviewed": "2026-10-28",
                                     "note": "Every story, play, novel, and selection the ELA lessons read. Each part keeps its own page numbers."}
     return out
@@ -345,6 +345,11 @@ def extend_year(days, lib, planner, ic, keys):
     return added
 
 
+def rebrand(obj):
+    """The program was renamed VenLearn in December 2026; older saved records still say VenvLearning."""
+    return json.loads(json.dumps(obj, ensure_ascii=False).replace("VenvLearning", "VenLearn"))
+
+
 def family_breaks(days, lib, planner, ic, keys):
     """Weeks the family took off unplanned (sched.FAMILY_BREAKS) become breaks like Thanksgiving: no daily packets, no
     planner or curriculum week, and a labeled break on the calendar. Returns the number of days removed."""
@@ -450,7 +455,7 @@ def main():
                         t = reading(b, "teacher", li, wd, f"Teacher Edition · Lesson {li['num']} plan and answer key")
                         if t: m["teacher_readings"].append(t)
                     m.setdefault("daily", {})[date] = " + ".join(f"Lesson {li['num']}: {li['title']}" for _, li in lessons)
-                    m["mode"] = "VenvLearning textbook" + (" + elective pages" if s == "art" and m.get("category") == "Elective" else "")
+                    m["mode"] = "VenLearn textbook" + (" + elective pages" if s == "art" and m.get("category") == "Elective" else "")
                     m["reading_instruction"] = ("Read the textbook lesson together, then complete the matching workbook pages. "
                                                 "Exact printed and PDF pages are listed for each day; the Teacher Edition pages are under Parent preparation.")
                     m.pop("gap_note", None)
@@ -498,11 +503,11 @@ def main():
     for s in ic["subjects"]:
         if s["id"] in ("math", "ela"): s["days"] = "Monday–Thursday"
         if s["id"] == "art": s["days"] = "Monday / Wednesday"
-    ic.setdefault("notes", []).append("VenvLearning textbooks, workbooks, and teacher editions are the primary materials for Math, ELA, Science, Social Studies, and Art; earlier selections remain as supporting resources.") if not any("VenvLearning textbooks" in n for n in ic.get("notes", [])) else None
+    ic.setdefault("notes", []).append("VenLearn textbooks, workbooks, and teacher editions are the primary materials for Math, ELA, Science, Social Studies, and Art; earlier selections remain as supporting resources.") if not any("VenLearn textbooks" in n for n in ic.get("notes", [])) else None
 
     # Books library: every book (Art has its own subject)
     books_lib["subjects"]["data"] = "Data Science & Psychometrics (parent)"
-    books_lib["items"] = [b for b in books_lib["items"] if not ("lightbulblanguages" in (b.get("url") or "")) and not (b.get("provider") == "VenvLearning" and b.get("kind") in ("Textbook", "Teacher guide"))]
+    books_lib["items"] = [b for b in books_lib["items"] if not ("lightbulblanguages" in (b.get("url") or "")) and not (b.get("provider") == "VenLearn" and b.get("kind") in ("Textbook", "Teacher guide"))]
     lesson_weeks = {}
     for (g, date), subs in by_date.items():
         for s, lst in subs.items(): lesson_weeks.setdefault((g, s), set()).add(dt.date.fromisoformat(date).isocalendar()[:2])
@@ -512,15 +517,16 @@ def main():
         weeks = len(lesson_weeks.get((str(g), book.subject), set())) or len({it["date"] for it in [] }) or (33 if book.subject == "data" else 0)
         for kind in book.kinds:
             r = resources_for(book)[rid(book, kind)]
-            new_items.append({"grade": g, "subject": book.subject, "title": r["title"], "url": r["url"], "provider": "VenvLearning", "kind": r["kind"],
+            new_items.append({"grade": g, "subject": book.subject, "title": r["title"], "url": r["url"], "provider": "VenLearn", "kind": r["kind"],
                               "access": r["access"], "teacher": kind == "teacher", "weeks": weeks, "note": r["note"]})
         if rid(book, "reader") in lib["resources"]:
             r = lib["resources"][rid(book, "reader")]
-            new_items.append({"grade": g, "subject": "ela", "title": r["title"], "url": r["url"], "provider": "VenvLearning", "kind": "Textbook",
+            new_items.append({"grade": g, "subject": "ela", "title": r["title"], "url": r["url"], "provider": "VenLearn", "kind": "Textbook",
                               "access": "Included", "teacher": False, "weeks": weeks, "note": r["note"]})
     books_lib["items"] = new_items + books_lib["items"]
 
     print("family break days removed:", family_breaks(days, lib, planner, ic, keys))
+    days, lib, planner, ic, keys, books_lib = (rebrand(x) for x in (days, lib, planner, ic, keys, books_lib))
     save("daily-packets.json", days); save("planner-resources.json", lib); save("planner-data.json", planner); save("integrated-curriculum.json", ic); save("daily-practice-keys.json", keys)
     json.dump(books_lib, open(os.path.join(ROOT, "books-library.json"), "w"), ensure_ascii=False, indent=1)
     json.dump({"generated": "2026-10-27", "cover_pages": COVER_PAGES, "grades": schedule}, open(os.path.join(ROOT, "textbook-schedule.json"), "w"), ensure_ascii=False, separators=(",", ":"))

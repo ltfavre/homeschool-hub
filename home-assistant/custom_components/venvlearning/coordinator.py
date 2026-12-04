@@ -9,7 +9,7 @@ from .api import InvalidAuth
 
 class VenvCoordinator(DataUpdateCoordinator):
     def __init__(self, hass, entry, client):
-        super().__init__(hass, logging.getLogger(__name__), name="VenvLearning",
+        super().__init__(hass, logging.getLogger(__name__), name="VenLearn",
             config_entry=entry, update_interval=timedelta(seconds=60), always_update=True)
         self.client = client
         self.entry = entry
@@ -41,7 +41,7 @@ class VenvCoordinator(DataUpdateCoordinator):
         except InvalidAuth as error:
             raise ConfigEntryAuthFailed(str(error)) from error
         except (ClientError, TimeoutError, ValueError, KeyError) as error:
-            raise UpdateFailed("VenvLearning agendas could not be refreshed") from error
+            raise UpdateFailed("VenLearn agendas could not be refreshed") from error
 
     async def async_select_date(self, value):
         """Persist selection only after its tasks have loaded successfully."""

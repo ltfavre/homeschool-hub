@@ -18,4 +18,12 @@ SHEETS = {
     "2.6": [T("Realistic", "Simplified", "Pattern", rows=1, row_h=150, label="Draw all three versions side by side."), Take("Reflect")],
     "2.7": [BOX("Floor plan (view from above). Label each room.", 170), BOX("Outside view. Label two features that respond to the site.", 170), Take("Design")],
     "2.8": [Take("Select", "Artist Statement")],
+    "3.1": [T("", "Morning study", "Afternoon study", first=["Time", "Color of the sky", "Color of the shadows", "Warm or cool light?"], row_h=26, label_w=1.5 * 72), Take("Compare")],
+    "3.2": [Take("Thumbnails"), LN("Why the circled thumbnail is strongest (crop, viewpoint, off-center subject):", 2)],
+    "3.3": [Take("Practice"), LN("What I saw up close vs. 6 feet away:", 2)],
+    "3.4": [Take("Stroke Practice"), LN("The feeling in my landscape, and the colors and strokes that show it:", 2)],
+    "3.5": [Take("Underdrawing"), LN("Which object did I show from above, and which from the side?", 2)],
+    "3.6": [Take("Plan"), T("Area", "Color I chose", "What it expresses", first=["Skin", "Hair", "Background", "Clothing"], row_h=24, label_w=1.1 * 72, label="Make a color key for your portrait.")],
+    "3.7": [Take("Sketch"), LN("Which views did I combine in my portrait?", 2)],
+    "3.8": [Take("Plan"), T("Version", "Style", "Title", "Mood it creates", first=["1", "2", "3"], row_h=30, label_w=0.7 * 72), Take("Artist Statement")],
 }

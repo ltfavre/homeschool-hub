@@ -22,4 +22,12 @@ SHEETS = {
     "2.7": [BOX("Draw your building front. Make it symmetrical. Label the column style and give it a name.", 230)],
     "2.8": [T("Artwork", "Where it hangs", rows=5, row_h=22, label="Plan your gallery: list each piece and where you'll hang it."),
             Take("Labels", "Artist Statement")],
+    "3.1": [Take("Plan"), LN("Title of my quilt square, and the story or memory it shows:", 2)],
+    "3.2": [Take("Plan"), LN("Which Ohr trick did I use on my form? How did it turn out?", 2)],
+    "3.3": [Take("Sketch"), T("Print", "Color", "What changed from the print before", first=["1/3", "2/3", "3/3"], row_h=30, label_w=0.7 * 72), Take("Reflect")],
+    "3.4": [Take("Sketch"), LN("The memory I painted, and how the dots helped:", 2)],
+    "3.5": [Take("Plan"), LN("The story my community scene tells:", 2)],
+    "3.6": [Take("Gesture Practice", "Sketch"), LN("Caption for my Shape Story:", 1)],
+    "3.7": [Take("Frame It"), T("View", "What I framed", "Did it tell a good story?", first=["Far away", "Close up", "Low or high viewpoint", "Candid photo"], row_h=26, label_w=1.5 * 72)],
+    "3.8": [Take("Plan", "Labels", "Artist Statement")],
 }

@@ -407,7 +407,8 @@ def lab_assignment_items(t, L):
         if i == 0 and _plain(s.title) == "Warm-Up":
             items.append(f"Do the <b>Warm-Up</b> in <b>{wb}, Part A</b>.")
         elif getattr(s, "lab", None):
-            items.append(f"Do the <b>{LAB_TAG[t.subject]}</b> activity, {s.lab.title}, on your <b>{s.title}</b> ({wb}, {part}).")
+            kind = "the activity" if t.subject == "social" else f"the <b>{LAB_TAG[t.subject]}</b> activity"
+            items.append(f"Do {kind}, {s.lab.title}, on your <b>{s.title}</b> ({wb}, {part}).")
         elif s.title == t.lab["try_"].title():
             items.append(f"Answer the <b>{s.title}</b> questions in {wb}, {part}.")
         else:

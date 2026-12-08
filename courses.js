@@ -84,7 +84,7 @@
       li.append(el("span", item.text), el("span", `${L.day(item.date)}`, "muted lms-small"), el("span", item.kind, "lms-chip"));
       s.append(li);
     }
-    if (!soon.length) s.append(el("li", "Nothing scheduled in the next four weeks.", "muted"));
+    s.closest("section").style.display = soon.length ? "" : "none"; // no empty "Coming up" box
   }
 
   async function announcements(ctx) {
@@ -106,7 +106,7 @@
         }
         box.append(item);
       }
-      if (!list.length) box.append(el("p", "No announcements.", "muted"));
+      box.closest("section").style.display = !list.length && ctx.me.role !== "parent" ? "none" : ""; // parents keep the Post form
       if (ctx.me.role === "parent") box.append(composer());
     };
     const composer = () => {

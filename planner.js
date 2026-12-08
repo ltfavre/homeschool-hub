@@ -6,7 +6,7 @@ function el(tag,text,cls){const e=document.createElement(tag);e.textContent=text
 let data;
 function selected(){return data.plans.find(p=>p.grade===+$('grade').value&&p.module===+$('module').value)}
 function renderPlan(){
- const p=selected(),w=p.weeks[+$('weekSelect').value-1],box=$('plan');box.replaceChildren(el('h3',`Grade ${p.grade} · Module ${p.module}`));
+ const p=selected(),w=p.weeks.find(x=>String(x.number)===$('weekSelect').value)||p.weeks[0],box=$('plan');box.replaceChildren(el('h3',`Grade ${p.grade} · Module ${p.module}`));
  const overview=el('details','','support-details');overview.append(el('summary','Module goals & standards'));
  const targets=el('div','','targets');p.targets.forEach((t,i)=>{if(w.curriculum==='core-electives-v1'&&!['math','ela','science','social',w.elective?.subject].includes(p.subject_order?.[i]))return;const a=el('article','');a.append(el('h4',p.subject_order?({math:'Math',ela:'ELA',science:'Science',social:'Social Studies',art:'Art',life:'Human Sciences',computer:'Computer Science',skills:'Life Skills'}[p.subject_order[i]]):['Math','ELA','Science','Social Studies','Spanish'][i]),el('p',w.elective&&p.subject_order?.[i]===w.elective.subject?w.elective.topic:t));targets.append(a)});overview.append(targets,el('p','Standards: '+p.standards));box.append(overview,el('h3','Week '+w.number+' · '+fmt(w.start)));const goals=el('details','','support-details');goals.append(el('summary','Weekly goals & connections'),el('p',w.goals));box.append(goals);
  if(w.integration)goals.append(el('p',w.integration));
@@ -26,17 +26,19 @@ function renderCalendar(){
   grid.append(cell);
  }$('calendarGrid').replaceChildren(grid);$('breaks').textContent=breaks.filter(b=>b[0].slice(0,7)<=month&&b[1].slice(0,7)>=month).map(b=>b[2]+': '+fmt(b[0])+' – '+fmt(b[1])).join(' · ');
 }
+// Week choices come from the selected module: some modules skip week numbers (Module 2 has Weeks 1 and 4) and Module 9 has nine.
+function fillWeeks(){const sel=$('weekSelect'),keep=sel.value,p=selected();sel.replaceChildren(...p.weeks.map(w=>new Option('Week '+w.number,w.number)));if(p.weeks.some(w=>String(w.number)===keep))sel.value=keep;}
 async function init(){try{
  const r=await fetch('/planner-data.json?v=start-20261012');if(!r.ok)throw Error('Planner unavailable');data=await r.json();breaks=data.calendar.breaks; $('yearDates').textContent=fmt(data.calendar.start)+' – '+fmt(data.calendar.end)+' · 9 modules · 36 instructional weeks';
  await Promise.all([window.PlannerResources.load(),window.PlannerAssessments.load()]);
  data.plans.filter(p=>p.grade===4).forEach(p=>$('module').add(new Option('Module '+p.module+' · '+p.title.split('Module '+p.module+': ')[1].split(' | ')[0],p.module)));
- for(let i=1;i<=4;i++)$('weekSelect').add(new Option('Week '+i,i));
+ fillWeeks();
  const firstMonth=new Date(data.calendar.start+'T12:00:00'),lastMonth=data.calendar.end.slice(0,7); for(let d=new Date(firstMonth.getFullYear(),firstMonth.getMonth(),1);;d.setMonth(d.getMonth()+1)){const key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');if(key>lastMonth)break;$('month').add(new Option(d.toLocaleDateString('en-US',{month:'long',year:'numeric'}),key))}
  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
  const match=data.plans.filter(p=>p.grade===4).flatMap(p=>p.weeks.map(w=>({p,w}))).find(({w})=>today>=w.start&&today<=w.assessment);
- if(match){$('module').value=match.p.module;$('weekSelect').value=match.w.number}if([...$('month').options].some(o=>o.value===today.slice(0,7)))$('month').value=today.slice(0,7);
- const query=new URLSearchParams(location.search);for(const [key,id,min,max]of [['grade','grade',4,7],['module','module',1,9],['week','weekSelect',1,4]]){const value=Number(query.get(key));if(query.has(key)&&Number.isInteger(value)&&value>=min&&value<=max&&[...$(id).options].some(o=>o.value===String(value)))$(id).value=value;}
+ if(match){$('module').value=match.p.module;fillWeeks();$('weekSelect').value=match.w.number}if([...$('month').options].some(o=>o.value===today.slice(0,7)))$('month').value=today.slice(0,7);
+ const query=new URLSearchParams(location.search);for(const [key,id,min,max]of [['grade','grade',4,7],['module','module',1,9],['week','weekSelect',1,9]]){if(key==='week')fillWeeks();const value=Number(query.get(key));if(query.has(key)&&Number.isInteger(value)&&value>=min&&value<=max&&[...$(id).options].some(o=>o.value===String(value)))$(id).value=value;}
  data.plans.filter(p=>p.grade===4).forEach(p=>{const tr=el('tr','');tr.append(el('td','Module '+p.module));p.weeks.forEach(w=>tr.append(el('td',fmt(w.assessment))));$('tests').append(tr)});
  window.RotationSchedule?.render(data.rotation);$('guide').textContent=data.guide;$('coverage').textContent=data.standards;$('sources').textContent=data.sources;
- ['grade','module','weekSelect'].forEach(id=>$(id).addEventListener('change',renderPlan));$('month').addEventListener('change',renderCalendar);renderPlan();renderCalendar();$('status').textContent='Choose a day and open a subject to begin.';const openSection=()=>{const target=document.getElementById(location.hash.slice(1));const fold=target?.querySelector(':scope > details.page-section');if(fold)fold.open=true;};window.addEventListener('hashchange',openSection);openSection();if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
+ ['grade','module'].forEach(id=>$(id).addEventListener('change',()=>{fillWeeks();renderPlan()}));$('weekSelect').addEventListener('change',renderPlan);$('month').addEventListener('change',renderCalendar);renderPlan();renderCalendar();$('status').textContent='Choose a day and open a subject to begin.';const openSection=()=>{const target=document.getElementById(location.hash.slice(1));const fold=target?.querySelector(':scope > details.page-section');if(fold)fold.open=true;};window.addEventListener('hashchange',openSection);openSection();if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
  }catch(e){$('status').textContent='The planner could not load. Please refresh and try again.';console.error(e)}}init();

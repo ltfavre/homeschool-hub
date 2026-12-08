@@ -738,6 +738,7 @@ async function authRoute(request,env,user,url){
   return familyJson({ok:true,signed_out:!!b.password&&target.id===user.id});
  }
  if(path.startsWith('/api/family/todo')){
+  const completedSubjects=async(env,id,date,curriculum)=>new Set(((await env.DB.prepare('SELECT subject FROM family_curriculum_completion WHERE user_id=? AND school_date=? AND curriculum=? AND completed=1').bind(id,date,curriculum).all()).results||[]).map(r=>r.subject));
   // Daily to-do list: students check off tasks and turn the list in; parents see each girl's list and turn-in status.
   const b=method==='POST'?await parseBody(request):null;if(method==='POST'&&!b)return familyJson({error:'Invalid JSON body'},400);
   const date=String((b?b.date:url.searchParams.get('date'))||centralDate());if(!safeDate(date))return familyJson({error:'Invalid date'},400);
@@ -749,12 +750,26 @@ async function authRoute(request,env,user,url){
   const groups=buildTodo({day,date,mapping,book:schedule.grades?.[target.grade]?.[date],resources:library.resources}),keys=todoKeys(groups);
   if(path==='/api/family/todo'&&method==='GET'){
    const rows=await env.DB.prepare('SELECT item_key FROM family_todo_checks WHERE user_id=? AND school_date=? AND checked=1').bind(target.id,date).all();
+   // The To-Do list is the one checklist: a subject marked done elsewhere (Home Assistant, course page) shows all its steps checked.
+   const doneSubjects=day?await completedSubjects(env,target.id,date,curriculumForDay(day)):new Set();
+   const checkedKeys=new Set((rows.results||[]).map(r=>r.item_key));for(const g of groups)if(doneSubjects.has(g.subject))for(const t of g.tasks)checkedKeys.add(t.key);
    const turned=await env.DB.prepare('SELECT turned_in_at,done,total FROM family_todo_turnins WHERE user_id=? AND school_date=?').bind(target.id,date).first();
-   return familyJson({student:publicUser(target),date,school_day:!!day,groups,checked:(rows.results||[]).map(r=>r.item_key).filter(k=>keys.includes(k)),turned_in:turned||null});
+   return familyJson({student:publicUser(target),date,school_day:!!day,groups,checked:keys.filter(k=>checkedKeys.has(k)),turned_in:turned||null});
   }
   if(path==='/api/family/todo'&&method==='POST'){
    if(!keys.includes(String(b.key))||typeof b.checked!=='boolean')return familyJson({error:'Invalid task'},400);
-   await env.DB.prepare('INSERT INTO family_todo_checks(user_id,school_date,item_key,checked,updated_at) VALUES(?,?,?,?,?) ON CONFLICT(user_id,school_date,item_key) DO UPDATE SET checked=excluded.checked,updated_at=excluded.updated_at').bind(target.id,date,String(b.key),b.checked?1:0,epoch()).run();
+   const setCheck=(key,on)=>env.DB.prepare('INSERT INTO family_todo_checks(user_id,school_date,item_key,checked,updated_at) VALUES(?,?,?,?,?) ON CONFLICT(user_id,school_date,item_key) DO UPDATE SET checked=excluded.checked,updated_at=excluded.updated_at').bind(target.id,date,key,on?1:0,epoch());
+   const subject=groups.find(g=>g.tasks.some(t=>t.key===String(b.key)))?.subject,subjectKeys=groups.filter(g=>g.subject===subject).flatMap(g=>g.tasks.map(t=>t.key));
+   const scheduled=!!day&&(day.subjects||[]).includes(subject),curriculum=day?curriculumForDay(day):null;
+   // Unchecking one step of a subject marked done elsewhere keeps its other steps checked.
+   if(scheduled&&!b.checked&&(await completedSubjects(env,target.id,date,curriculum)).has(subject))await env.DB.batch(subjectKeys.map(k=>setCheck(k,true)));
+   await setCheck(String(b.key),b.checked).run();
+   if(scheduled){
+    const rows=await env.DB.prepare('SELECT item_key FROM family_todo_checks WHERE user_id=? AND school_date=? AND checked=1').bind(target.id,date).all(),on=new Set((rows.results||[]).map(r=>r.item_key));
+    const finished=subjectKeys.every(k=>on.has(k));
+    await env.DB.prepare("INSERT INTO family_curriculum_completion(user_id,school_date,subject,completed,updated_at,curriculum) VALUES(?,?,?,?,?,?) ON CONFLICT(user_id,school_date,subject,curriculum) DO UPDATE SET completed=excluded.completed,updated_at=excluded.updated_at").bind(target.id,date,subject,finished?1:0,epoch(),curriculum).run();
+    return familyJson({ok:true,subject,finished});
+   }
    return familyJson({ok:true});
   }
   if(path==='/api/family/todo/turn-in'&&method==='POST'){
@@ -867,7 +882,9 @@ async function familyFetch(request,env,ctx){
  const user=await familyUser(request,env);
  if(!user)return path.startsWith('/api/')?familyJson({error:'Please sign in.'},401):new Response(null,{status:302,headers:{location:'/login','cache-control':'no-store'}});
  if(path.startsWith('/api/')&&!['GET','HEAD'].includes(request.method)&&(request.headers.get('origin')!==url.origin||!(request.headers.get('content-type')||'').startsWith('application/json')))return familyJson({error:'Please use the website form.'},403);
- if(path==='/'&&user.role==='student')return new Response(null,{status:302,headers:{location:'/courses','cache-control':'no-store'}});
+ // The Books page repeats the Library's Curriculum books tab, so old links land there.
+ if(path==='/books'||path==='/books.html')return new Response(null,{status:302,headers:{location:'/library#books','cache-control':'no-store'}});
+ if(path==='/'||path==='/index.html'||path==='/index')return new Response(null,{status:302,headers:{location:user.role==='student'?'/courses':'/agenda','cache-control':'no-store'}});
  if(user.role==='student'){
   const allowed=['/todo','/todo.html','/todo.js','/todo.css','/courses','/courses.html','/courses.js','/course','/course.html','/course.js','/lms.js','/lms.css','/school-events.json','/grading-config.json','/calendar','/calendar.html','/calendar.js','/packet-renderer.js','/packet-files.js','/materials.css','/vendor/pdf-lib.min.js','/page-readings.js','/agenda','/agenda.html','/agenda.js','/account-nav.js','/daily-print','/daily-print.html','/daily-print.js','/daily-print.css','/print-download.js','/planner-resources.json','/khan-ui.js','/khan-ui.css','/books','/books.html','/books.js','/books-library.json','/core-knowledge','/core-knowledge.html','/core-knowledge.js','/core-knowledge-units.json','/brand.css','/assignments','/assignments.html','/assignments.js','/library','/library.html','/library.js','/files.js','/reading-list.json'];
   if(path==='/planner-resources.json')return familyJson(studentResourceLibrary(await assetJson(request,env,path)));

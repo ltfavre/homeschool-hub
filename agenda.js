@@ -174,34 +174,12 @@ async function load() {
       }
       if(list.children.length){const support=node('details','','support-details');support.append(node('summary','Optional books & practice'),list);card.append(support);}
 
-      const label = node("label", "", "done");
-      const checkbox = node("input");
-      checkbox.type = "checkbox";
-      checkbox.checked = subject.completed;
-      label.append(checkbox, node("span", `I finished today’s ${subject.name||names[subject.key]} activities`));
-      checkbox.onchange = async () => {
-        checkbox.disabled = true;
-        try {
-          await api("/api/family/completion", {
-            method: "POST",
-            body: JSON.stringify({
-              date: view.date,
-              subject: subject.key,
-              completed: checkbox.checked,
-              student_id: view.student.id
-            })
-          });
-          subject.completed = checkbox.checked;
-          outer.classList.toggle("completed", checkbox.checked);
-          updateProgress();
-        } catch (error) {
-          checkbox.checked = !checkbox.checked;
-          $("status").textContent = error.message;
-        } finally {
-          checkbox.disabled = false;
-        }
-      };
-      outer.append(label);
+      // Steps are checked off on the To-Do list; this card just shows whether the subject is done.
+      const status = node("p", "", "done");
+      const todo = node("a", subject.completed ? "Done ✓ · See To-Do list" : "Check off the steps on the To-Do list →");
+      todo.href = `/todo?date=${encodeURIComponent(view.date)}&student=${encodeURIComponent(view.student.id)}`;
+      status.append(todo);
+      outer.append(status);
       $("cards").append(outer);
     }
 

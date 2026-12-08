@@ -23,11 +23,11 @@ A lightweight family homeschool dashboard designed for Cloudflare Workers + Stat
 
 ```bash
 npm install
-npm run db:init:local
+npm run dev:seed   # local test database: parent dev-parent, students dev-grade4 / dev-grade7
 npm run dev
 ```
 
-Wrangler will print the local URL.
+Open http://localhost:3000 and sign in with the test accounts listed in `tools/dev/seed.mjs`. They exist only in the local database, never on the live site.
 
 ## Deploy to Cloudflare
 
